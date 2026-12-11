@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2E7D32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kairos">
+  <title>Kairos – Fehlersuchbilder</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Start page -->
+  <section id="start" class="page">
+    <header class="bar">
+      <h1 data-t="title"></h1>
+      <select id="lang" aria-label="Language">
+        <option value="Deutsch">Deutsch</option>
+        <option value="English">English</option>
+        <option value="Français">Français</option>
+        <option value="Español">Español</option>
+        <option value="Nederlands">Nederlands</option>
+      </select>
+    </header>
+    <main class="start-body">
+      <img class="hero" src="img/pic0013_raw.webp" alt="">
+      <p class="explain" data-t="explain"></p>
+      <button id="startBtn" class="card-btn" data-t="startBtn"></button>
+      <p class="progress-note" id="progressNote"></p>
+    </main>
+  </section>
+
+  <!-- Game page -->
+  <section id="game" class="page" hidden>
+    <header class="bar">
+      <button id="backBtn" class="icon-btn" aria-label="Zurück">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h1 data-t="headline"></h1>
+      <div id="dots" class="dots" aria-live="polite"></div>
+    </header>
+    <main class="game-body">
+      <div class="pic" id="picTop"><img id="imgRaw" alt="" draggable="false"></div>
+      <div class="divider"></div>
+      <div class="pic tappable" id="picBottom"><img id="imgMod" alt="" draggable="false"></div>
+      <div class="divider"></div>
+      <button id="nextBtn" class="card-btn" data-t="next"></button>
+    </main>
+  </section>
+
+  <!-- Congratulations dialog -->
+  <div id="dialog" class="dialog-backdrop" hidden>
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="dialog-row">
+        <span class="party">🥳</span>
+        <p data-t="congrats"></p>
+      </div>
+      <div class="dialog-actions"><button id="okBtn" class="text-btn">OK</button></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
