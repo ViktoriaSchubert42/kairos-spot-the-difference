@@ -43,6 +43,8 @@ body {
   padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
   min-height: 56px;
 }
+.titles { flex: 1; min-width: 0; }
+.set-no { margin: 1px 0 0; font-size: 14px; color: var(--muted); }
 .bar h1 { flex: 1; margin: 0; font-size: 20px; font-weight: 500; line-height: 1.25; }
 .icon-btn {
   border: 0; background: none; color: var(--text); padding: 8px; margin-left: -8px;
@@ -61,6 +63,21 @@ select {
 }
 .hero { display: block; width: 100%; aspect-ratio: 1; border-radius: 24px; object-fit: cover; }
 .explain { font-size: 17px; line-height: 1.5; margin: 18px 4px; }
+.pick { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 0 4px; }
+.pick label { flex: 1; font-size: 17px; }
+.pick input {
+  width: 84px; font: inherit; font-size: 18px; text-align: center; color: var(--text);
+  background: var(--surface); border: 1px solid var(--divider); border-radius: 12px; padding: 9px 6px;
+}
+.pick input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.pick-btn {
+  border: 0; border-radius: 12px; background: var(--card); color: var(--text);
+  font: inherit; font-size: 17px; font-weight: 500; padding: 10px 18px; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+}
+.pick-btn:active { background: var(--card-pressed); }
+.pick-hint { color: #C62828; font-size: 14px; margin: 8px 4px 0; }
+@media (prefers-color-scheme: dark) { .pick-hint { color: #FF8A80; } }
 .progress-note { color: var(--muted); font-size: 14px; text-align: center; margin: 12px 0 0; }
 
 .card-btn {
@@ -74,12 +91,12 @@ select {
 
 /* Game page: both squares + button fit one phone screen (as in the app). */
 .game-body {
-  --pic: min(calc(100vw - 32px), calc((100vh - 200px) / 2), 640px);
+  --pic: min(calc(100vw - 32px), calc((100vh - 220px) / 2), 640px);
   display: flex; flex-direction: column; align-items: center;
   padding: 0 16px calc(env(safe-area-inset-bottom) + 12px);
 }
 @supports (height: 100dvh) {
-  .game-body { --pic: min(calc(100vw - 32px), calc((100dvh - 200px) / 2), 640px); }
+  .game-body { --pic: min(calc(100vw - 32px), calc((100dvh - 220px) / 2), 640px); }
 }
 .pic {
   position: relative; width: var(--pic); height: var(--pic);

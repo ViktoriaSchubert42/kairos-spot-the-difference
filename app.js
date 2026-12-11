@@ -4,8 +4,11 @@
 //  * a tap counts if it is within 30 screen pixels (x and y) of a difference
 //  * each found difference gets a coloured dot; all 5 -> congratulations,
 //    puzzle is marked finished
-//  * "Next picture" picks a random unfinished puzzle; when all are finished,
+//  * the start button opens a random unfinished puzzle; when all are finished,
 //    all are reset (selectRandomIDFromUncompletedSTDPuzzles)
+// Web additions: the picture number is shown above the game, a number field on the
+// start page opens a given picture, and "Next picture" goes to the next number
+// (after the last one it starts again at 1).
 // Progress and language are kept in this browser (localStorage).
 (() => {
   "use strict";
@@ -23,6 +26,10 @@
       next: "Nächstes Bild",
       congrats: "Gratulation, Du hast alle 5 Unterschiede gefunden!",
       progress: (d, n) => `${d} von ${n} Bildern gelöst`,
+      pickLabel: "Bild Nr.",
+      go: "Los",
+      setOf: (i, n) => `Bild ${i} von ${n}`,
+      badNumber: (n) => `Bitte eine Zahl von 1 bis ${n} eingeben.`,
     },
     English: {
       title: "Spot the differences",
@@ -32,6 +39,10 @@
       next: "Next picture",
       congrats: "Congratulations, you found all 5 differences!",
       progress: (d, n) => `${d} of ${n} pictures solved`,
+      pickLabel: "Picture no.",
+      go: "Go",
+      setOf: (i, n) => `Picture ${i} of ${n}`,
+      badNumber: (n) => `Please enter a number from 1 to ${n}.`,
     },
     "Français": {
       title: "Trouve les différences",
@@ -41,6 +52,10 @@
       next: "Image suivante",
       congrats: "Félicitations, tu as trouvé les 5 différences!",
       progress: (d, n) => `${d} images sur ${n} résolues`,
+      pickLabel: "Image n°",
+      go: "OK",
+      setOf: (i, n) => `Image ${i} sur ${n}`,
+      badNumber: (n) => `Saisis un nombre de 1 à ${n}.`,
     },
     "Español": {
       title: "Encuentra las diferencias",
@@ -50,6 +65,10 @@
       next: "Siguiente imagen",
       congrats: "Enhorabuena, has encontrado las 5 diferencias!",
       progress: (d, n) => `${d} de ${n} imágenes resueltas`,
+      pickLabel: "Imagen n.º",
+      go: "Ir",
+      setOf: (i, n) => `Imagen ${i} de ${n}`,
+      badNumber: (n) => `Introduce un número del 1 al ${n}.`,
     },
     Nederlands: {
       title: "Zoek de verschillen",
@@ -59,6 +78,10 @@
       next: "Volgende afbeelding",
       congrats: "Gefeliciteerd, je hebt alle 5 verschillen gevonden!",
       progress: (d, n) => `${d} van ${n} afbeeldingen opgelost`,
+      pickLabel: "Afbeelding nr.",
+      go: "Ga",
+      setOf: (i, n) => `Afbeelding ${i} van ${n}`,
+      badNumber: (n) => `Voer een getal van 1 tot ${n} in.`,
     },
   };
 
@@ -81,7 +104,7 @@
   let found = [];              // booleans per difference
   let solved = false;
   let ready = false;           // both images loaded
-  let upcoming = null;         // pre-chosen next puzzle (its images are preloaded)
+  let upcoming = null;         // next puzzle by number (its images are preloaded)
 
   // ---------- language ----------
   function detectLanguage() {
@@ -104,6 +127,8 @@
     document.title = "Kairos – " + t("title");
     langSel.value = lang;
     updateProgressNote();
+    if (current) updateSetNo();
+    if (!$("pickHint").hidden) $("pickHint").textContent = puzzles.length ? t("badNumber")(puzzles.length) : "";
   }
 
   langSel.addEventListener("change", () => {
@@ -137,6 +162,14 @@
     return open[Math.floor(Math.random() * open.length)];
   }
 
+  // Next picture by number; after the last one, back to the first.
+  function nextInOrder(p) {
+    const i = puzzles.indexOf(p);
+    return puzzles[(i + 1) % puzzles.length];
+  }
+
+  function updateSetNo() { $("setNo").textContent = t("setOf")(current.id, puzzles.length); }
+
   function imgUrl(p, kind) { return `img/${p.pic}_${kind}.webp`; }
 
   function preload(p) {
@@ -161,6 +194,7 @@
     ready = false;
     picBottom.querySelectorAll(".marker").forEach((m) => m.remove());
     renderDots();
+    updateSetNo();
 
     let loaded = 0;
     for (const img of [imgRaw, imgMod]) {
@@ -170,7 +204,7 @@
     imgRaw.src = imgUrl(p, "raw");
     imgMod.src = imgUrl(p, "modified");
 
-    upcoming = pickRandom(p.id);
+    upcoming = nextInOrder(p);
     preload(upcoming);
   }
 
@@ -207,16 +241,18 @@
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.hidden = true; });
 
   $("nextBtn").addEventListener("click", () => {
-    showPuzzle(upcoming || pickRandom(current && current.id));
+    showPuzzle(upcoming || nextInOrder(current));
     window.scrollTo(0, 0);
   });
 
   // ---------- navigation (back button / browser back) ----------
-  function openGame(push) {
+  function openGame(p) {
+    if (!p) return;
     startPage.hidden = true;
     gamePage.hidden = false;
-    if (push) history.pushState({ page: "game" }, "");
-    showPuzzle(pickRandom(null));
+    history.pushState({ page: "game" }, "");
+    showPuzzle(p);
+    window.scrollTo(0, 0);
   }
   function openStart() {
     dialog.hidden = true;
@@ -224,7 +260,26 @@
     startPage.hidden = false;
     updateProgressNote();
   }
-  $("startBtn").addEventListener("click", () => openGame(true));
+  $("startBtn").addEventListener("click", () => { if (puzzles.length) openGame(pickRandom(null)); });
+
+  // Open a picture by its number.
+  const pickNum = $("pickNum"), pickHint = $("pickHint");
+  $("pickForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!puzzles.length) return;
+    const n = Number(pickNum.value);
+    const p = puzzles.find((q) => q.id === n);
+    if (!p) {
+      pickHint.hidden = false;
+      pickHint.textContent = t("badNumber")(puzzles.length);
+      pickNum.focus();
+      return;
+    }
+    pickHint.hidden = true;
+    pickNum.blur();
+    openGame(p);
+  });
+  pickNum.addEventListener("input", () => { pickHint.hidden = true; });
   $("backBtn").addEventListener("click", () => history.back());
   window.addEventListener("popstate", () => openStart());
 
@@ -237,6 +292,8 @@
       // drop progress entries of puzzles that no longer exist
       const ids = new Set(puzzles.map((p) => p.id));
       store.set("finished", [...finishedSet()].filter((id) => ids.has(id)));
+      pickNum.max = Math.max(...ids);
+      pickNum.placeholder = `1–${Math.max(...ids)}`;
       updateProgressNote();
     })
     .catch(() => { $("progressNote").textContent = "puzzles.json could not be loaded."; });

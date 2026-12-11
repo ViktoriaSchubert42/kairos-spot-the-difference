@@ -29,6 +29,12 @@
       <img class="hero" src="img/pic0013_raw.webp" alt="">
       <p class="explain" data-t="explain"></p>
       <button id="startBtn" class="card-btn" data-t="startBtn"></button>
+      <form id="pickForm" class="pick" novalidate>
+        <label for="pickNum" data-t="pickLabel"></label>
+        <input id="pickNum" type="number" inputmode="numeric" min="1" step="1" required>
+        <button type="submit" class="pick-btn" data-t="go"></button>
+      </form>
+      <p class="pick-hint" id="pickHint" aria-live="polite" hidden></p>
       <p class="progress-note" id="progressNote"></p>
     </main>
   </section>
@@ -39,7 +45,10 @@
       <button id="backBtn" class="icon-btn" aria-label="Zurück">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <h1 data-t="headline"></h1>
+      <div class="titles">
+        <h1 data-t="headline"></h1>
+        <p class="set-no" id="setNo"></p>
+      </div>
       <div id="dots" class="dots" aria-live="polite"></div>
     </header>
     <main class="game-body">
