@@ -221,14 +221,17 @@
     if (!current || solved || !ready) return;
     const r = picBottom.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
+    // Only the nearest not-yet-found difference within HIT is marked,
+    // so one tap never marks two differences that lie close together.
+    let hit = -1, best = Infinity;
     current.locs.forEach(([lx, ly], i) => {
       if (found[i]) return;
       const px = lx / SRC * r.width, py = ly / SRC * r.height;
-      if (Math.abs(px - x) <= HIT && Math.abs(py - y) <= HIT) {
-        found[i] = true;
-        addMarker(i);
-      }
+      if (Math.abs(px - x) > HIT || Math.abs(py - y) > HIT) return;
+      const dist = (px - x) ** 2 + (py - y) ** 2;
+      if (dist < best) { best = dist; hit = i; }
     });
+    if (hit >= 0) { found[hit] = true; addMarker(hit); }
     renderDots();
     if (found.every(Boolean)) {
       solved = true;
