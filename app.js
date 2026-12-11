@@ -285,7 +285,7 @@
 
   // ---------- init ----------
   applyLanguage();
-  fetch("puzzles.json")
+  fetch("puzzles.json", { cache: "no-cache" })
     .then((r) => r.json())
     .then((data) => {
       puzzles = data;
