@@ -149,3 +149,23 @@ select {
   font-weight: 500; padding: 10px 14px; border-radius: 20px; cursor: pointer;
 }
 .text-btn:active { background: var(--card); }
+
+/* Links to the privacy policy and imprint on the start page */
+.legal-links { text-align: center; font-size: 14px; margin: 18px 0 0; color: var(--muted); }
+.legal-links a, .legal a { color: var(--primary); }
+
+/* privacy.html and impressum.html (built by legal.py) */
+body.legal { height: auto; }
+.legal .bar { justify-content: space-between; }
+.legal .back { font-size: 16px; text-decoration: none; }
+.legal .back::before { content: "‹ "; }
+.legal main {
+  max-width: 720px; margin: 0 auto;
+  padding: 0 20px calc(env(safe-area-inset-bottom) + 32px);
+  font-size: 16px; line-height: 1.55; overflow-wrap: break-word;
+}
+.legal h1 { font-size: 26px; font-weight: 500; margin: 8px 0 12px; }
+.legal h2 { font-size: 18px; font-weight: 600; margin: 26px 0 6px; }
+.legal p { margin: 0 0 10px; }
+.legal ul { margin: 0 0 10px; padding-left: 22px; }
+.legal .other { margin-top: 28px; }

@@ -19,6 +19,8 @@
 
   const TEXT = {
     Deutsch: {
+      privacyLink: "Datenschutz",
+      impressumLink: "Impressum",
       title: "Fehlersuchbilder",
       explain: "Bei zwei sehr, sehr ähnlichen Bildern müssen jeweils 5 Unterschiede gefunden werden. Dazu tippst du im unteren Bild auf die Stellen, die sich vom oberen unterscheiden. Sind alle 5 Unterschiede gefunden, kommt ein neues, zufälliges Motiv. Zum Beenden einfach auf den Zurück-Pfeil tippen.",
       startBtn: "🏞️ Fehlersuchbilder starten",
@@ -32,6 +34,8 @@
       badNumber: (n) => `Bitte eine Zahl von 1 bis ${n} eingeben.`,
     },
     English: {
+      privacyLink: "Privacy",
+      impressumLink: "Imprint",
       title: "Spot the differences",
       explain: "Find 5 differences between two very, very similar pictures. Tap the spots in the lower picture that differ from the upper one. Once all 5 differences are found, a new, random picture comes up. To stop, simply tap the back arrow.",
       startBtn: "🏞️ Start 'Spot the differences'",
@@ -45,6 +49,8 @@
       badNumber: (n) => `Please enter a number from 1 to ${n}.`,
     },
     "Français": {
+      privacyLink: "Confidentialité",
+      impressumLink: "Mentions légales",
       title: "Trouve les différences",
       explain: "Il s'agit de trouver 5 différences entre deux images très, très similaires. Touche les endroits de l'image du bas qui diffèrent de celle du haut. Une fois les 5 différences trouvées, une nouvelle image aléatoire apparaît. Pour arrêter, touche simplement la flèche de retour.",
       startBtn: "🏞️ Démarrer les images de recherche d'erreurs",
@@ -58,6 +64,8 @@
       badNumber: (n) => `Saisis un nombre de 1 à ${n}.`,
     },
     "Español": {
+      privacyLink: "Privacidad",
+      impressumLink: "Aviso legal",
       title: "Encuentra las diferencias",
       explain: "Se trata de encontrar 5 diferencias entre dos imágenes muy, muy similares. Toca los puntos de la imagen inferior que difieren de la superior. Una vez encontradas las 5 diferencias, aparece una nueva imagen aleatoria. Para parar, simplemente toca la flecha de retroceso.",
       startBtn: "🏞️ Iniciar 'Encuentra las diferencias'",
@@ -71,6 +79,8 @@
       badNumber: (n) => `Introduce un número del 1 al ${n}.`,
     },
     Nederlands: {
+      privacyLink: "Privacy",
+      impressumLink: "Impressum",
       title: "Zoek de verschillen",
       explain: "Zoek 5 verschillen tussen twee zeer, zeer vergelijkbare afbeeldingen. Tik in de onderste afbeelding op de plekken die verschillen van de bovenste. Zodra alle 5 verschillen gevonden zijn, verschijnt een nieuwe, willekeurige afbeelding. Om te stoppen tik je gewoon op de terug-pijl.",
       startBtn: "🏞️ Begin met 'Zoek de verschillen'",
